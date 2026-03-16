@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Nadawi's Fast Food — Essaouira</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500;700&family=Caveat:wght@600&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --orange: #E8622A;
+      --orange-light: #F4874B;
+      --cream: #FAF6EE;
+      --dark: #1A1209;
+      --dark2: #241A0D;
+      --dark3: #2E2210;
+      --brown: #4A2F0A;
+      --text: #3D2B10;
+      --text-light: #7A6040;
+      --white: #FDFAF4;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { background: var(--cream); color: var(--text); font-family: 'DM Sans', sans-serif; overflow-x: hidden; }
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: var(--cream); }
+    ::-webkit-scrollbar-thumb { background: var(--orange); border-radius: 2px; }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 6vw; height: 68px;
+      background: rgba(26,18,9,0.97);
+      backdrop-filter: blur(12px);
+    }
+    .nav-logo {
+      font-family: 'Playfair Display', serif; font-size: 1.6rem; font-style: italic;
+      color: var(--orange-light); text-decoration: none; letter-spacing: 1px;
+    }
+    .nav-logo span { color: var(--cream); font-style: normal; font-size: 0.7rem; letter-spacing: 4px; display: block; margin-top: -4px; font-family: 'DM Sans', sans-serif; opacity: 0.6; }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      font-size: 0.85rem; font-weight: 500; letter-spacing: 2px; text-transform: uppercase;
+      color: rgba(255,255,255,0.7); text-decoration: none; transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--orange-light); }
+    .nav-cta {
+      background: var(--orange) !important; color: white !important;
+      padding: 9px 22px; border-radius: 2px; font-weight: 700 !important;
+    }
+    .nav-cta:hover { background: var(--orange-light) !important; }
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; padding: 4px; }
+    .hamburger span { display: block; width: 24px; height: 2px; background: var(--orange-light); }
+    .mobile-nav {
+      display: none; position: fixed; top: 68px; left: 0; right: 0;
+      background: rgba(26,18,9,0.99); padding: 20px 6vw; z-index: 999; flex-direction: column;
+    }
+    .mobile-nav.open { display: flex; }
+    .mobile-nav a { font-size: 1.3rem; font-weight: 500; letter-spacing: 2px; text-transform: uppercase; color: rgba(255,255,255,0.8); text-decoration: none; padding: 14px 0; border-bottom: 1px solid rgba(255,255,255,0.06); transition: color 0.2s; }
+    .mobile-nav a:hover { color: var(--orange-light); }
+
+    /* HERO */
+    #hero {
+      min-height: 100vh; display: flex; align-items: center;
+      background: var(--dark); position: relative; overflow: hidden;
+      padding: 100px 6vw 80px;
+    }
+    .hero-bg-pattern {
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse at 70% 50%, rgba(232,98,42,0.18) 0%, transparent 60%),
+        radial-gradient(ellipse at 20% 80%, rgba(232,98,42,0.08) 0%, transparent 50%);
+    }
+    .hero-dots {
+      position: absolute; inset: 0;
+      background-image: radial-gradient(rgba(232,98,42,0.15) 1px, transparent 1px);
+      background-size: 32px 32px;
+    }
+    .hero-content { position: relative; z-index: 1; max-width: 620px; }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(232,98,42,0.15); border: 1px solid rgba(232,98,42,0.4);
+      color: var(--orange-light); font-size: 0.78rem; letter-spacing: 4px;
+      text-transform: uppercase; padding: 8px 18px; border-radius: 100px;
+      margin-bottom: 28px; font-weight: 600;
+    }
+    .hero-h1 {
+      font-family: 'Playfair Display', serif; font-size: clamp(3.5rem, 9vw, 7rem);
+      line-height: 1; color: var(--white); margin-bottom: 8px; font-style: italic;
+    }
+    .hero-h1 span { color: var(--orange); font-style: normal; }
+    .hero-tagline {
+      font-family: 'Caveat', cursive; font-size: clamp(1.2rem, 3vw, 1.8rem);
+      color: rgba(255,255,255,0.5); margin-bottom: 28px; letter-spacing: 2px;
+    }
+    .hero-desc { font-size: 1rem; line-height: 1.8; color: rgba(255,255,255,0.55); max-width: 440px; margin-bottom: 44px; }
+    .hero-buttons { display: flex; gap: 14px; flex-wrap: wrap; }
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-weight: 700; font-size: 0.9rem; letter-spacing: 2px; text-transform: uppercase;
+      background: var(--orange); color: white; padding: 15px 32px; border-radius: 3px;
+      text-decoration: none; transition: all 0.25s; border: none; cursor: pointer;
+    }
+    .btn-primary:hover { background: var(--orange-light); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(232,98,42,0.4); }
+    .btn-outline {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-weight: 600; font-size: 0.9rem; letter-spacing: 2px; text-transform: uppercase;
+      background: transparent; color: rgba(255,255,255,0.7); padding: 13px 30px; border-radius: 3px;
+      border: 1px solid rgba(255,255,255,0.2); text-decoration: none; transition: all 0.25s; cursor: pointer;
+    }
+    .btn-outline:hover { border-color: var(--orange); color: var(--orange-light); }
+    .hero-stats {
+      position: absolute; bottom: 60px; right: 6vw; z-index: 1;
+      display: flex; gap: 40px;
+    }
+    .stat-num { font-family: 'Playfair Display', serif; font-size: 2.6rem; color: var(--orange-light); line-height: 1; }
+    .stat-label { font-size: 0.72rem; letter-spacing: 3px; text-transform: uppercase; color: rgba(255,255,255,0.4); margin-top: 4px; }
+    .hero-img-preview {
+      position: absolute; right: 6vw; top: 50%; transform: translateY(-50%);
+      width: 42vw; max-width: 500px; height: 60vh;
+      display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr;
+      gap: 8px; z-index: 1; opacity: 0.85;
+    }
+    .preview-box {
+      background: var(--dark3); border-radius: 4px; overflow: hidden;
+      display: flex; align-items: center; justify-content: center;
+      border: 1px solid rgba(232,98,42,0.2);
+    }
+    .preview-box:first-child { grid-row: span 2; background: linear-gradient(135deg, #2a1a08, #3a2510); }
+    .preview-emoji { font-size: 3.5rem; }
+    .preview-label { font-size: 0.7rem; letter-spacing: 3px; color: rgba(255,255,255,0.3); text-transform: uppercase; margin-top: 6px; text-align: center; }
+
+    /* TICKER */
+    .ticker-wrap { background: var(--orange); padding: 13px 0; overflow: hidden; white-space: nowrap; }
+    .ticker-inner { display: inline-flex; animation: ticker 25s linear infinite; }
+    .ticker-item { font-family: 'DM Sans', sans-serif; font-weight: 700; font-size: 0.85rem; letter-spacing: 4px; text-transform: uppercase; color: white; padding: 0 32px; }
+    @keyframes ticker { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+
+    /* SECTION BASE */
+    section { padding: 96px 6vw; }
+    .section-label {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-size: 0.75rem; font-weight: 700; letter-spacing: 5px; text-transform: uppercase;
+      color: var(--orange); margin-bottom: 14px;
+    }
+    .section-label::before { content: ''; display: block; width: 24px; height: 2px; background: var(--orange); }
+    .section-title {
+      font-family: 'Playfair Display', serif; font-size: clamp(2.4rem, 5.5vw, 4rem);
+      line-height: 1.05; color: var(--dark); margin-bottom: 20px;
+    }
+    .section-title em { color: var(--orange); font-style: italic; }
+
+    /* ABOUT */
+    #about { background: var(--white); }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+    .about-body { font-size: 1rem; line-height: 1.9; color: var(--text-light); margin-bottom: 24px; }
+    .about-tags { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+    .tag {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(232,98,42,0.08); border: 1px solid rgba(232,98,42,0.2);
+      color: var(--orange); font-size: 0.82rem; font-weight: 600;
+      letter-spacing: 1px; padding: 7px 16px; border-radius: 100px;
+    }
+    .about-right { position: relative; }
+    .about-card {
+      background: var(--dark); color: white; padding: 44px 40px; border-radius: 4px;
+      position: relative; overflow: hidden;
+    }
+    .about-card::before {
+      content: 'Nadawi\'s'; position: absolute; bottom: -10px; right: -10px;
+      font-family: 'Playfair Display', serif; font-size: 5rem; font-style: italic;
+      color: rgba(232,98,42,0.08); line-height: 1; pointer-events: none; white-space: nowrap;
+    }
+    .about-card-title { font-family: 'Playfair Display', serif; font-size: 1.8rem; font-style: italic; color: var(--orange-light); margin-bottom: 16px; }
+    .about-card-body { font-size: 0.95rem; line-height: 1.8; color: rgba(255,255,255,0.6); margin-bottom: 28px; }
+    .rating-display { display: flex; align-items: center; gap: 16px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.1); }
+    .rating-big { font-family: 'Playfair Display', serif; font-size: 3rem; color: var(--orange-light); line-height: 1; }
+    .rating-stars { color: #F4C430; font-size: 1rem; letter-spacing: 2px; }
+    .rating-count { font-size: 0.78rem; letter-spacing: 2px; text-transform: uppercase; color: rgba(255,255,255,0.4); margin-top: 4px; }
+
+    /* MENU */
+    #menu { background: var(--cream); }
+    .menu-header { text-align: center; margin-bottom: 60px; }
+    .menu-header .section-label { justify-content: center; }
+    .menu-header .section-label::before { display: none; }
+    .menu-tabs {
+      display: flex; gap: 8px; justify-content: center; flex-wrap: wrap;
+      margin-bottom: 50px;
+    }
+    .menu-tab {
+      font-size: 0.82rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase;
+      padding: 10px 22px; border-radius: 100px; cursor: pointer;
+      background: transparent; border: 1px solid rgba(58,37,16,0.15);
+      color: var(--text-light); transition: all 0.25s;
+    }
+    .menu-tab.active, .menu-tab:hover { background: var(--orange); border-color: var(--orange); color: white; }
+    .menu-panel { display: none; }
+    .menu-panel.active { display: block; }
+    .menu-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 2px; }
+    .menu-item {
+      background: white; padding: 22px 26px; display: flex; justify-content: space-between; align-items: center;
+      border-bottom: 1px solid rgba(58,37,16,0.06); transition: background 0.2s;
+    }
+    .menu-item:hover { background: #FFF8F0; }
+    .menu-item-name { font-size: 0.95rem; font-weight: 500; color: var(--text); }
+    .menu-item-sub { font-size: 0.78rem; color: var(--text-light); margin-top: 3px; }
+    .menu-item-price { font-family: 'Playfair Display', serif; font-size: 1.1rem; color: var(--orange); font-weight: 700; white-space: nowrap; margin-left: 16px; }
+    .menu-section-title {
+      font-family: 'Playfair Display', serif; font-size: 1.6rem; font-style: italic;
+      color: var(--dark); padding: 28px 26px 16px;
+      border-bottom: 2px solid var(--orange); margin-bottom: 0;
+      background: rgba(232,98,42,0.04);
+    }
+
+    /* GALLERY / HIGHLIGHTS */
+    #gallery { background: var(--dark); padding: 80px 0; }
+    .gallery-header { text-align: center; margin-bottom: 50px; padding: 0 6vw; }
+    .gallery-header .section-label { justify-content: center; color: var(--orange-light); }
+    .gallery-header .section-label::before { display: none; }
+    .gallery-header .section-title { color: var(--white); }
+    .gallery-scroll { display: flex; gap: 16px; padding: 0 6vw; overflow-x: auto; scrollbar-width: none; }
+    .gallery-scroll::-webkit-scrollbar { display: none; }
+    .gallery-card {
+      min-width: 220px; background: var(--dark3); border-radius: 4px; overflow: hidden;
+      flex-shrink: 0; border: 1px solid rgba(232,98,42,0.15);
+      transition: transform 0.3s, border-color 0.3s;
+    }
+    .gallery-card:hover { transform: translateY(-6px); border-color: var(--orange); }
+    .gallery-img {
+      height: 160px; display: flex; align-items: center; justify-content: center;
+      font-size: 3.5rem; background: linear-gradient(135deg, #2a1a08, #3a2510);
+    }
+    .gallery-info { padding: 16px 18px; }
+    .gallery-name { font-weight: 700; font-size: 0.95rem; color: var(--white); margin-bottom: 4px; }
+    .gallery-cat { font-size: 0.75rem; letter-spacing: 2px; text-transform: uppercase; color: var(--orange-light); }
+
+    /* SERVICES */
+    #services { background: var(--white); }
+    .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 50px; }
+    .service-card {
+      background: var(--cream); padding: 36px 28px; border-radius: 4px;
+      border: 1px solid rgba(58,37,16,0.08); transition: all 0.3s; text-align: center;
+    }
+    .service-card:hover { border-color: var(--orange); transform: translateY(-4px); box-shadow: 0 12px 36px rgba(232,98,42,0.1); }
+    .service-icon { font-size: 2.4rem; margin-bottom: 16px; display: block; }
+    .service-name { font-family: 'Playfair Display', serif; font-size: 1.2rem; color: var(--dark); margin-bottom: 8px; }
+    .service-desc { font-size: 0.88rem; line-height: 1.7; color: var(--text-light); }
+
+    /* TESTIMONIALS */
+    #testimonials { background: var(--cream); }
+    .testi-header { text-align: center; margin-bottom: 56px; }
+    .testi-header .section-label { justify-content: center; }
+    .testi-header .section-label::before { display: none; }
+    .testi-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+    .testi-card {
+      background: white; padding: 36px; border-radius: 4px;
+      border: 1px solid rgba(58,37,16,0.07); position: relative; transition: all 0.3s;
+    }
+    .testi-card:hover { border-color: rgba(232,98,42,0.3); box-shadow: 0 8px 30px rgba(232,98,42,0.08); }
+    .testi-card::before { content: '"'; position: absolute; top: 20px; right: 24px; font-family: 'Playfair Display', serif; font-size: 4rem; color: rgba(232,98,42,0.1); line-height: 1; }
+    .testi-stars { color: #F4C430; font-size: 0.95rem; letter-spacing: 2px; margin-bottom: 14px; }
+    .testi-text { font-size: 0.97rem; line-height: 1.85; color: var(--text-light); margin-bottom: 22px; font-style: italic; }
+    .testi-author { display: flex; align-items: center; gap: 12px; }
+    .testi-avatar { width: 40px; height: 40px; border-radius: 50%; background: var(--orange); color: white; display: flex; align-items: center; justify-content: center; font-family: 'Playfair Display', serif; font-size: 1.1rem; flex-shrink: 0; }
+    .testi-name { font-weight: 700; font-size: 0.95rem; color: var(--dark); }
+    .testi-tag { font-size: 0.75rem; color: var(--text-light); margin-top: 2px; }
+
+    /* CONTACT */
+    #contact { background: var(--dark); }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
+    .contact-title { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 5vw, 3.5rem); line-height: 1.05; color: var(--white); margin-bottom: 20px; }
+    .contact-title em { color: var(--orange); }
+    .contact-body { font-size: 0.97rem; line-height: 1.8; color: rgba(255,255,255,0.5); margin-bottom: 36px; }
+    .contact-items { display: flex; flex-direction: column; gap: 20px; }
+    .contact-item { display: flex; align-items: flex-start; gap: 16px; }
+    .contact-icon { width: 44px; height: 44px; background: rgba(232,98,42,0.12); border: 1px solid rgba(232,98,42,0.25); border-radius: 3px; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; flex-shrink: 0; }
+    .contact-item-label { font-size: 0.7rem; letter-spacing: 4px; text-transform: uppercase; color: var(--orange-light); margin-bottom: 3px; font-weight: 600; }
+    .contact-item-value { font-size: 0.95rem; color: rgba(255,255,255,0.75); line-height: 1.5; }
+    .contact-form { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.07); padding: 44px 38px; border-radius: 4px; }
+    .form-title { font-family: 'Playfair Display', serif; font-size: 1.6rem; font-style: italic; color: var(--orange-light); margin-bottom: 28px; }
+    .form-group { margin-bottom: 18px; }
+    .form-label { display: block; font-size: 0.7rem; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: rgba(255,255,255,0.4); margin-bottom: 7px; }
+    .form-input, .form-select, .form-textarea { width: 100%; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08); color: var(--white); padding: 13px 15px; font-family: 'DM Sans', sans-serif; font-size: 0.93rem; outline: none; transition: border-color 0.25s; border-radius: 2px; }
+    .form-input:focus, .form-select:focus, .form-textarea:focus { border-color: var(--orange); }
+    .form-select option { background: var(--dark2); }
+    .form-textarea { resize: vertical; min-height: 90px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+    /* FOOTER */
+    footer {
+      background: var(--dark2); border-top: 1px solid rgba(232,98,42,0.15);
+      padding: 40px 6vw; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px;
+    }
+    .footer-logo { font-family: 'Playfair Display', serif; font-size: 1.5rem; font-style: italic; color: var(--orange-light); }
+    .footer-copy { font-size: 0.78rem; letter-spacing: 2px; text-transform: uppercase; color: rgba(255,255,255,0.3); }
+    .footer-tagline { font-family: 'Caveat', cursive; font-size: 1rem; color: rgba(232,98,42,0.4); letter-spacing: 2px; }
+
+    /* FADE IN */
+    .fi { opacity: 0; transform: translateY(24px); transition: opacity 0.65s ease, transform 0.65s ease; }
+    .fi.v { opacity: 1; transform: translateY(0); }
+    .d1 { transition-delay: 0.1s; } .d2 { transition-delay: 0.2s; } .d3 { transition-delay: 0.3s; } .d4 { transition-delay: 0.4s; }
+
+    /* RESPONSIVE */
+    @media (max-width: 900px) {
+      .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 44px; }
+      .services-grid { grid-template-columns: repeat(2, 1fr); }
+      .testi-grid { grid-template-columns: 1fr; }
+      .hero-img-preview { display: none; }
+      .hero-stats { position: static; margin-top: 48px; }
+    }
+    @media (max-width: 640px) {
+      section { padding: 68px 5vw; }
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .services-grid { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      footer { flex-direction: column; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="#hero" class="nav-logo">Nadawi's <span>Fast Food · Essaouira</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">À Propos</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#testimonials">Avis</a></li>
+    <li><a href="#contact" class="nav-cta">Contact</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+</nav>
+
+<div class="mobile-nav" id="mobile-nav">
+  <a href="#about" onclick="closeNav()">À Propos</a>
+  <a href="#menu" onclick="closeNav()">Menu</a>
+  <a href="#services" onclick="closeNav()">Services</a>
+  <a href="#testimonials" onclick="closeNav()">Avis</a>
+  <a href="#contact" onclick="closeNav()">Contact</a>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg-pattern"></div>
+  <div class="hero-dots"></div>
+  <div class="hero-content" id="heroContent">
+    <div class="hero-badge">🍕 Essaouira · Fast Food</div>
+    <h1 class="hero-h1">Nadawi's<br><span>Fast Food</span></h1>
+    <p class="hero-tagline">Le meilleur rapport qualité prix</p>
+    <p class="hero-desc">Pizza, pâtes, chawarma, burgers, tacos et bien plus. Une cuisine généreuse dans une ambiance chaleureuse, au cœur d'Essaouira.</p>
+    <div class="hero-buttons">
+      <a href="#menu" class="btn-primary">🍽️ Voir le Menu</a>
+      <a href="#contact" class="btn-outline">📍 Nous Trouver</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">3.9<span style="font-size:1.2rem">★</span></div>
+        <div class="stat-label">Google</div>
+      </div>
+      <div>
+        <div class="stat-num">287+</div>
+        <div class="stat-label">Avis</div>
+      </div>
+      <div>
+        <div class="stat-num">15<span style="font-size:1.2rem">dh</span></div>
+        <div class="stat-label">Dès</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-img-preview">
+    <div class="preview-box" style="flex-direction:column; gap:6px;">
+      <div class="preview-emoji">🍕</div>
+      <div class="preview-label">Pizzas</div>
+    </div>
+    <div class="preview-box" style="flex-direction:column; gap:6px;">
+      <div class="preview-emoji">🥙</div>
+      <div class="preview-label">Chawarma</div>
+    </div>
+    <div class="preview-box" style="flex-direction:column; gap:6px;">
+      <div class="preview-emoji">🍔</div>
+      <div class="preview-label">Burgers</div>
+    </div>
+    <div class="preview-box" style="flex-direction:column; gap:6px;">
+      <div class="preview-emoji">🥗</div>
+      <div class="preview-label">Salades</div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker-wrap" aria-hidden="true">
+  <div class="ticker-inner">
+    <span class="ticker-item">NADAWI'S</span><span class="ticker-item">✦</span>
+    <span class="ticker-item">PIZZA · PÂTES · CHAWARMA</span><span class="ticker-item">✦</span>
+    <span class="ticker-item">BURGERS · TACOS · SALADES</span><span class="ticker-item">✦</span>
+    <span class="ticker-item">MEILLEUR RAPPORT QUALITÉ PRIX</span><span class="ticker-item">✦</span>
+    <span class="ticker-item">ESSAOUIRA</span><span class="ticker-item">✦</span>
+    <span class="ticker-item">NADAWI'S</span><span class="ticker-item">✦</span>
+    <span class="ticker-item">PIZZA · PÂTES · CHAWARMA</span><span class="ticker-item">✦</span>
+    <span class="ticker-item">BURGERS · TACOS · SALADES</span><span class="ticker-item">✦</span>
+    <span class="ticker-item">MEILLEUR RAPPORT QUALITÉ PRIX</span><span class="ticker-item">✦</span>
+    <span class="ticker-item">ESSAOUIRA</span><span class="ticker-item">✦</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-grid">
+    <div>
+      <div class="section-label fi">À Propos</div>
+      <h2 class="section-title fi d1">La cuisine<br>qui <em>régale</em><br>Essaouira</h2>
+      <p class="about-body fi d2">Nadawi's Fast Food est une adresse incontournable d'Essaouira. On y propose une cuisine variée et généreuse : pizzas, pâtes gratinées, plats garnis, sandwicherie complète et bien plus — le tout à des prix accessibles à tous.</p>
+      <p class="about-body fi d2">Que vous soyez en pause déjeuner, en famille ou entre amis, vous trouverez toujours de quoi vous régaler. Notre cuisine rapide ne sacrifie jamais la qualité.</p>
+      <div class="about-tags fi d3">
+        <span class="tag">🍕 Pizzeria</span>
+        <span class="tag">🥙 Sandwicherie</span>
+        <span class="tag">🍔 Burgers</span>
+        <span class="tag">🥗 Salades</span>
+        <span class="tag">🍝 Pâtes</span>
+        <span class="tag">🌮 Tacos</span>
+      </div>
+    </div>
+    <div class="fi d2">
+      <div class="about-card">
+        <div class="about-card-title">Notre engagement</div>
+        <p class="about-card-body">Chez Nadawi's, chaque plat est préparé avec soin. Notre priorité : vous offrir une expérience savoureuse à un prix juste. C'est pour ça qu'on est devenus la référence fast food d'Essaouira.</p>
+        <div class="rating-display">
+          <div class="rating-big">3.9</div>
+          <div>
+            <div class="rating-stars">★★★★☆</div>
+            <div class="rating-count">287 avis Google vérifiés</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section id="menu">
+  <div class="menu-header">
+    <div class="section-label fi">Notre Carte</div>
+    <h2 class="section-title fi d1">Le <em>Menu</em> Complet</h2>
+    <p style="color:var(--text-light); max-width:460px; margin:0 auto; font-size:0.97rem; line-height:1.75;" class="fi d2">Des prix imbattables, des portions généreuses. Il y a quelque chose pour tout le monde.</p>
+  </div>
+
+  <div class="menu-tabs fi">
+    <button class="menu-tab active" onclick="showTab('pizzas', this)">🍕 Pizzas</button>
+    <button class="menu-tab" onclick="showTab('pates', this)">🍝 Pâtes</button>
+    <button class="menu-tab" onclick="showTab('salades', this)">🥗 Salades</button>
+    <button class="menu-tab" onclick="showTab('plats', this)">🍗 Plats Garnis</button>
+    <button class="menu-tab" onclick="showTab('sandwicherie', this)">🥙 Sandwicherie</button>
+    <button class="menu-tab" onclick="showTab('burgers', this)">🍔 Burgers</button>
+    <button class="menu-tab" onclick="showTab('boissons', this)">🥤 Boissons</button>
+  </div>
+
+  <!-- PIZZAS -->
+  <div class="menu-panel active" id="tab-pizzas">
+    <div class="menu-section-title">Pizzas — 26cm & 31cm</div>
+    <div class="menu-grid">
+      <div class="menu-item"><div><div class="menu-item-name">Alsacienne</div><div class="menu-item-sub">26cm / 31cm</div></div><div class="menu-item-price">33 / 40 dh</div></div>
+      <div class="menu-item"><div><div class="menu-item-name">Margarita</div><div class="menu-item-sub">26cm / 31cm</div></div><div class="menu-item-price">26 / 33 dh</div></div>
+      <div class="menu-item"><div><div class="menu-item-name">Thon</div><div class="menu-item-sub">26cm / 31cm</div></div><div class="menu-item-price">30 / 40 dh</div></div>
+      <div class="menu-item"><div><div class="menu-item-name">Chawarma</div><div class="menu-item-sub">26cm / 31cm</div></div><div class="menu-item-price">25 / 40 dh</div></div>
+      <div class="menu-item"><div><div class="menu-item-name">Mixte</div><div class="menu-item-sub">26cm / 31cm</div></div><div class="menu-item-price">30 / 40 dh</div></div>
+      <div class="menu-item"><div><div class="menu-item-name">Végétarienne</div><div class="menu-item-sub">26cm / 31cm</div></div><div class="menu-item-price">25 / 35 dh</div></div>
+      <div class="menu-item"><div><div class="menu-item-name">Royal</div><div class="menu-item-sub">26cm / 31cm</div></div><div class="menu-item-price">30 / 45 dh</div></div>
+      <div class="menu-item"><div><div class="menu-item-name">4 Fromages</div><div class="menu-item-sub">26cm / 31cm</div></div><div class="menu-item-price">25 / 40 dh</div></div>
+      <div class="menu-item"><div><div class="menu-item-name">Poulet</div><div class="menu-item-sub">26cm / 31cm</div></div><div class="menu-item-price">25 / 40 dh</div></div>
+      <div class="menu-item"><div><div class="menu-item-name">Viande Hachée</div><div class="menu-item-sub">26cm / 31cm</div></div><div class="menu-item-price">25 / 40 dh</div></div>
+      <div class="menu-item"><div><div class="menu-item-name">Dinde</div><div class="menu-item-sub">26cm / 31cm</div></div><div class="menu-item-price">25 / 40 dh</div></div>
+    </div>
+  </div>
+
+  <!-- PÂTES -->
+  <div class="menu-panel" id="tab-pates">
+    <div class="menu-section-title">Pâtes</div>
+    <div class="menu-grid">
+      <div class="menu-item"><div><div class="menu-item-name">Spaghetti Bolognaise</div></div><div class="menu-item-price">30 dh</div></div>
+      <div class="menu-item"><div><div class="menu-item-name">Penne Gratinée Viande Hachée</div></div><div class="menu-item-price">35 dh</div></div>
+      <div class="menu-item"><div><div class="menu-item-name">Penne Gratinée Fruits de Mer</div></div><div class="menu-item-price">40 dh</div></div>
+      <div class="menu-item"><div><div class="menu-item-name">Penne Gratinée Viande</div><div class="menu-item-sub">Sauce blanche</div></div><div class="menu-item-price">35 dh</div></div>
+    </div>
+  </div>
+
+  <!-- SALADES -->
+  <div class="menu-panel" id="tab-salades">
+    <div class="menu-section-title">Salades</div>
+    <div class="menu-grid">
+      <div class="menu-item"><div><div class="menu-item-name">Salade Marocaine</div></div><div class="menu-item-price">15 dh</div></div>
+      <div class="menu-item"><div><div class="menu-item-name">Salade César</div></div><div class="menu-item-price">25 dh</div></div>
+      <div class="menu-item"><div><div class="menu-item-name">Salade Niçoise</div></div><div class="menu-item-price">25 dh</div></div>
+      <div class="menu-item"><div><div class="menu-item-name">Salade Nadawi's New</div></div><div class="menu-item-price">25 dh</div></div>
+      <div class="menu-item"><div><div class="menu-item-name">Salade Pêcheur</div></div><div class="menu-item-price">35 dh</div></div>
+    </div>
+  </div>
+
+  <!-- PLATS GARNIS -->
+  <div class="menu-panel" id="tab-plats">
+    <div class="menu-section-title">Plats Garnis</div>
+    <div class="menu-grid">
+      <div class="menu-item"><div><div class="menu-item-name">Tortilla Plain</div></div><div class="menu-item-price">30 dh</div></div>
+      <div class="menu-item"><div><div class="menu-item-name">Tortilla Viande Hachée</div></div><div class="menu-item-price">35 dh</div></div>
+      <div class="menu-item"><div><div class="menu-item-name">Tortilla Fruits de Mer</div></div><div class="menu-item-price">35 dh</div></div>
+      <div class="menu-item"><div><div class="menu-item-name">Brochette Dinde</div></div><div class="menu-item-price">35 dh</div></div>
+      <div class="menu-item"><div><div class="menu-item-name">Mergez</div></div><div class="menu-item-price">35 dh</div></div>
+      <div class="menu-item"><div><div class="menu-item-name">Brochette Viande</div></div><div class="menu-item-price">35 dh</div></div>
+      <div class="menu-item"><div><div class="menu-item-name">Poulet</div></div><div class="menu-item-price">35 dh</div></div>
+      <div class="menu-item"><div><div class="menu-item-name">Filets de Poulet Façon KFC</div></div><div class="menu-item-price">40 dh</div></div>
+      <div class="menu-item"><div><div class="menu-item-name">Brochettes Champignons</div></div><div class="menu-item-price">35 dh</div></div>
+      <div class="menu-item"><div><div class="menu-item-name">Steak Haché</div></div><div class="menu-item-price">35 dh</div></div>
+      <div class="menu-item"><div><div class="menu-item-name">Escalope de Dinde</div></div><div class="menu-item-price">40 dh</div></div>
+      <div class="menu-item"><div><div class="menu-item-name">Agneau</div></div><div class="menu-item-price">45 dh</div></div>
+      <div class="menu-item"><div><div class="menu-item-name">Poulet Rôti</div></div><div class="menu-item-price">40 dh</div></div>
+      <div class="menu-item"><div><div class="menu-item-name">Filet de Bœuf</div></div><div class="menu-item-price">50 dh</div></div>
+      <div class="menu-item"><div><div class="menu-item-name">Lamelles de Sépia</div></div><div class="menu-item-price">45 dh</div></div>
+      <div class="menu-item"><div><div class="menu-item-name">Plat Mixte</div></div><div class="menu-item-price">50 dh</div></div>
+    </div>
+  </div>
+
+  <!-- SANDWICHERIE -->
+  <div class="menu-panel" id="tab-sandwicherie">
+    <div class="menu-section-title">Panini</div>
+    <div class="menu-grid">
+      <div class="menu-item"><div><div class="menu-item-name">3 Fromages</div></div><div class="menu-item-price">18 dh</div></div>
+      <div class="menu-item"><div><div class="menu-item-name">Viande Hachée</div></div><div class="menu-item-price">20 dh</div></div>
+      <div class="menu-item"><div><div class="menu-item-name">Poulet</div></div><div class="menu-item-price">22 dh</div></div>
+      <div class="menu-item"><div><div class="menu-item-name">Fruits de Mer</div></div><div class="menu-item-price">25 dh</div></div>
+    </div>
+    <div class="menu-section-title" style="margin-top:16px;">Chawarma</div>
+    <div class="menu-grid">
+      <div class="menu-item"><div><div class="menu-item-name">Simple</div></div><div class="menu-item-price">20 dh</div></div>
+      <div class="menu-item"><div><div class="menu-item-name">Extra</div></div><div class="menu-item-price">25 dh</div></div>
+      <div class="menu-item"><div><div class="menu-item-name">Mixte</div></div><div class="menu-item-price">30 dh</div></div>
+    </div>
+    <div class="menu-section-title" style="margin-top:16px;">Tacos</div>
+    <div class="menu-grid">
+      <div class="menu-item"><div><div class="menu-item-name">Tacos Petit</div></div><div class="menu-item-price">20 dh</div></div>
+      <div class="menu-item"><div><div class="menu-item-name">Tacos Grand</div></div><div class="menu-item-price">30 dh</div></div>
+    </div>
+    <div class="menu-section-title" style="margin-top:16px;">Baguette</div>
+    <div class="menu-grid">
+      <div class="menu-item"><div><div class="menu-item-name">Dinde</div></div><div class="menu-item-price">20 dh</div></div>
+      <div class="menu-item"><div><div class="menu-item-name">Kefta</div></div><div class="menu-item-price">20 dh</div></div>
+      <div class="menu-item"><div><div class="menu-item-name">Foie de Veau</div></div><div class="menu-item-price">20 dh</div></div>
+    </div>
+  </div>
+
+  <!-- BURGERS -->
+  <div class="menu-panel" id="tab-burgers">
+    <div class="menu-section-title">Burgers</div>
+    <div class="menu-grid">
+      <div class="menu-item"><div><div class="menu-item-name">Cheeseburger</div></div><div class="menu-item-price">20 dh</div></div>
+      <div class="menu-item"><div><div class="menu-item-name">Cheeseburger Maxi</div></div><div class="menu-item-price">30 dh</div></div>
+      <div class="menu-item"><div><div class="menu-item-name">Cheeseburger Double</div></div><div class="menu-item-price">40 dh</div></div>
+    </div>
+  </div>
+
+  <!-- BOISSONS -->
+  <div class="menu-panel" id="tab-boissons">
+    <div class="menu-section-title">Boissons</div>
+    <div class="menu-grid">
+      <div class="menu-item"><div><div class="menu-item-name">Café Espresso</div></div><div class="menu-item-price">12 dh</div></div>
+      <div class="menu-item"><div><div class="menu-item-name">Café L/2L</div></div><div class="menu-item-price">15 dh</div></div>
+      <div class="menu-item"><div><div class="menu-item-name">Eau Minérale</div></div><div class="menu-item-price">5 dh</div></div>
+      <div class="menu-item"><div><div class="menu-item-name">Eau Gazeuse</div></div><div class="menu-item-price">7 dh</div></div>
+      <div class="menu-item"><div><div class="menu-item-name">Soda 33cl</div></div><div class="menu-item-price">8 dh</div></div>
+      <div class="menu-item"><div><div class="menu-item-name">Soda 1L</div></div><div class="menu-item-price">15 dh</div></div>
+      <div class="menu-item"><div><div class="menu-item-name">Orange Pressée</div></div><div class="menu-item-price">18 dh</div></div>
+      <div class="menu-item"><div><div class="menu-item-name">Pomme Ananas</div></div><div class="menu-item-price">15 dh</div></div>
+      <div class="menu-item"><div><div class="menu-item-name">Avocat</div></div><div class="menu-item-price">20 dh</div></div>
+      <div class="menu-item"><div><div class="menu-item-name">Mangue</div></div><div class="menu-item-price">20 dh</div></div>
+      <div class="menu-item"><div><div class="menu-item-name">Salade de Fruits</div></div><div class="menu-item-price">20 dh</div></div>
+      <div class="menu-item"><div><div class="menu-item-name">Mousse Café / Chocolat</div></div><div class="menu-item-price">20 dh</div></div>
+      <div class="menu-item"><div><div class="menu-item-name">Dessert du Jour</div></div><div class="menu-item-price">15 dh</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery" style="padding-top:80px; padding-bottom:80px;">
+  <div class="gallery-header">
+    <div class="section-label" style="color:rgba(232,98,42,0.8);">Nos Spécialités</div>
+    <h2 class="section-title" style="color:var(--white);">Ce qui <em style="color:var(--orange);">régale</em> nos clients</h2>
+  </div>
+  <div class="gallery-scroll">
+    <div class="gallery-card"><div class="gallery-img">🍝</div><div class="gallery-info"><div class="gallery-name">Penne Gratinée</div><div class="gallery-cat">Pâtes</div></div></div>
+    <div class="gallery-card"><div class="gallery-img">🥗</div><div class="gallery-info"><div class="gallery-name">Salade Nadawi's</div><div class="gallery-cat">Salades</div></div></div>
+    <div class="gallery-card"><div class="gallery-img">🥪</div><div class="gallery-info"><div class="gallery-name">Panini Grillé</div><div class="gallery-cat">Sandwicherie</div></div></div>
+    <div class="gallery-card"><div class="gallery-img">🍗</div><div class="gallery-info"><div class="gallery-name">Poulet Rôti</div><div class="gallery-cat">Plats Garnis</div></div></div>
+    <div class="gallery-card"><div class="gallery-img">🍕</div><div class="gallery-info"><div class="gallery-name">Pizza Mixte</div><div class="gallery-cat">Pizzas</div></div></div>
+    <div class="gallery-card"><div class="gallery-img">🥙</div><div class="gallery-info"><div class="gallery-name">Chawarma Extra</div><div class="gallery-cat">Sandwicherie</div></div></div>
+    <div class="gallery-card"><div class="gallery-img">🍔</div><div class="gallery-info"><div class="gallery-name">Cheeseburger Double</div><div class="gallery-cat">Burgers</div></div></div>
+    <div class="gallery-card"><div class="gallery-img">🌮</div><div class="gallery-info"><div class="gallery-name">Tacos Grand</div><div class="gallery-cat">Tacos</div></div></div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="fi">
+    <div class="section-label">Nos Services</div>
+    <h2 class="section-title">Tout ce qu'on <em>propose</em></h2>
+  </div>
+  <div class="services-grid">
+    <div class="service-card fi"><span class="service-icon">🍕</span><div class="service-name">Pizzeria</div><p class="service-desc">Pizzas artisanales en 26cm et 31cm, avec une large sélection de garnitures à des prix imbattables.</p></div>
+    <div class="service-card fi d1"><span class="service-icon">🥙</span><div class="service-name">Sandwicherie</div><p class="service-desc">Paninis, chawarmas, tacos et baguettes préparés à la minute avec des ingrédients frais.</p></div>
+    <div class="service-card fi d2"><span class="service-icon">🍽️</span><div class="service-name">Plats du Jour</div><p class="service-desc">Des plats garnis variés chaque jour : grillades, poulet, fruits de mer et spécialités maison.</p></div>
+    <div class="service-card fi"><span class="service-icon">🍔</span><div class="service-name">Burgers & Tacos</div><p class="service-desc">Cheeseburgers généreux et tacos façon française pour les amateurs de street food.</p></div>
+    <div class="service-card fi d1"><span class="service-icon">🥗</span><div class="service-name">Salades Fraîches</div><p class="service-desc">Salades marocaines, niçoises, César et la fameuse salade Nadawi's pour un repas léger.</p></div>
+    <div class="service-card fi d2"><span class="service-icon">🍝</span><div class="service-name">Pâtes Gratinées</div><p class="service-desc">Penne et spaghetti préparés selon vos envies : bolognaise, fruits de mer ou sauce blanche.</p></div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="testi-header">
+    <div class="section-label fi">Avis Clients</div>
+    <h2 class="section-title fi d1">Ce qu'ils <em>disent</em> de nous</h2>
+  </div>
+  <div class="testi-grid">
+    <div class="testi-card fi">
+      <div class="testi-stars">★★★★☆</div>
+      <p class="testi-text">Très bon snacking, pizzeria, à des prix défiant toute concurrence. Une bonne adresse !</p>
+      <div class="testi-author">
+        <div class="testi-avatar">M</div>
+        <div><div class="testi-name">Marc Bonneson</div><div class="testi-tag">Local Guide · il y a 1 mois</div></div>
+      </div>
+    </div>
+    <div class="testi-card fi d1">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">Bon service, la nourriture était super. Nous avons mangé à ce restaurant presque tous les jours de notre séjour à Essaouira. Le tacos, le panini et la salade sont excellents.</p>
+      <div class="testi-author">
+        <div class="testi-avatar">A</div>
+        <div><div class="testi-name">Amélie</div><div class="testi-tag">Local Guide · il y a 2 ans</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-grid">
+    <div>
+      <h2 class="contact-title fi">Venez nous<br><em>rendre visite</em></h2>
+      <p class="contact-body fi d1">Nous sommes ouverts tous les jours. Passez nous voir ou contactez-nous pour toute question.</p>
+      <div class="contact-items">
+        <div class="contact-item fi d1">
+          <div class="contact-icon">📍</div>
+          <div><div class="contact-item-label">Adresse</div><div class="contact-item-value">Essaouira, Maroc</div></div>
+        </div>
+        <div class="contact-item fi d2">
+          <div class="contact-icon">🍽️</div>
+          <div><div class="contact-item-label">Cuisine</div><div class="contact-item-value">Fast Food · Snack · Pizzeria<br>Sandwicherie · Plats Spéciaux</div></div>
+        </div>
+        <div class="contact-item fi d3">
+          <div class="contact-icon">⭐</div>
+          <div><div class="contact-item-label">Note Google</div><div class="contact-item-value">3.9 / 5 · 287 Avis Vérifiés</div></div>
+        </div>
+        <div class="contact-item fi d4">
+          <div class="contact-icon">💰</div>
+          <div><div class="contact-item-label">Prix</div><div class="contact-item-value">À partir de 15 DH · Rapport qualité/prix excellent</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="contact-form fi d2">
+      <div class="form-title">Nous écrire</div>
+      <div class="form-row">
+        <div class="form-group"><label class="form-label">Prénom</label><input type="text" class="form-input" placeholder="Votre prénom"/></div>
+        <div class="form-group"><label class="form-label">Nom</label><input type="text" class="form-input" placeholder="Votre nom"/></div>
+      </div>
+      <div class="form-group"><label class="form-label">Email / Téléphone</label><input type="text" class="form-input" placeholder="email@... ou +212 6XX XXX XXX"/></div>
+      <div class="form-group">
+        <label class="form-label">Sujet</label>
+        <select class="form-select">
+          <option value="">Choisir...</option>
+          <option>Réservation de table</option>
+          <option>Commande à emporter</option>
+          <option>Renseignements sur le menu</option>
+          <option>Avis / Suggestion</option>
+          <option>Autre</option>
+        </select>
+      </div>
+      <div class="form-group"><label class="form-label">Message</label><textarea class="form-textarea" placeholder="Votre message..."></textarea></div>
+      <button class="btn-primary" style="width:100%; justify-content:center;" onclick="alert('Message envoyé ! Merci et à bientôt chez Nadawi\'s 🍕')">🍽️ Envoyer</button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">Nadawi's</div>
+  <div class="footer-copy">© 2025 Nadawi's Fast Food · Essaouira, Maroc</div>
+  <div class="footer-tagline">Le meilleur rapport qualité prix</div>
+</footer>
+
+<script>
+  // Menu tabs
+  function showTab(id, btn) {
+    document.querySelectorAll('.menu-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.menu-tab').forEach(b => b.classList.remove('active'));
+    document.getElementById('tab-' + id).classList.add('active');
+    btn.classList.add('active');
+  }
+
+  // Hamburger
+  const hamburger = document.getElementById('hamburger');
+  const mobileNav = document.getElementById('mobile-nav');
+  hamburger.addEventListener('click', () => mobileNav.classList.toggle('open'));
+  function closeNav() { mobileNav.classList.remove('open'); }
+  document.addEventListener('click', (e) => {
+    if (!mobileNav.contains(e.target) && !hamburger.contains(e.target)) mobileNav.classList.remove('open');
+  });
+
+  // Fade-in
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('v'); obs.unobserve(e.target); } });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fi').forEach(el => obs.observe(el));
+
+  // Hero entrance
+  const hc = document.getElementById('heroContent');
+  hc.style.cssText = 'opacity:0; transform:translateY(20px)';
+  setTimeout(() => { hc.style.cssText = 'transition: opacity 1s ease, transform 1s ease; opacity:1; transform:translateY(0)'; }, 100);
+</script>
+</body>
+</html>
